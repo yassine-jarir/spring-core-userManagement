@@ -1,4 +1,4 @@
-package com.userManagementSystem.dto;
+package com.userManagement.dto;
 
 public class UserResponseDTO {
     private Long id;

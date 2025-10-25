@@ -1,14 +1,14 @@
-package com.userManagementSystem.services;
+package com.userManagement.services;
 
-import com.userManagementSystem.dto.UserRequestDTO;
-import com.userManagementSystem.dto.UserResponseDTO;
-import com.userManagementSystem.entity.User;
-import com.userManagementSystem.mapper.UserMapper;
-import com.userManagementSystem.repository.UserRepository;
+import com.userManagement.dto.UserRequestDTO;
+import com.userManagement.dto.UserResponseDTO;
+import com.userManagement.model.User;
+import com.userManagement.mapper.UserMapper;
+import com.userManagement.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;  // javax au lieu de jakarta
+import javax.transaction.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -31,13 +31,13 @@ public class UserService {
 
     public UserResponseDTO findById(Long id) {
         User user = repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+                .orElseThrow(() -> new RuntimeException("User not found"));
         return userMapper.toDTO(user);
     }
 
     public UserResponseDTO save(UserRequestDTO userRequest) {
         if (repo.existsByEmail(userRequest.getEmail())) {
-            throw new RuntimeException("Email already exists: " + userRequest.getEmail());
+            throw new RuntimeException( userRequest.getEmail() + "email ready in use");
         }
 
         User user = userMapper.toEntity(userRequest);
@@ -45,17 +45,16 @@ public class UserService {
         return userMapper.toDTO(savedUser);
     }
 
-    public UserResponseDTO update(Long id, UserRequestDTO userRequest) {
-        User existingUser = repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+    public UserResponseDTO update(Long id, UserRequestDTO userReq) {
+        User userFromDB = repo.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        if (!existingUser.getEmail().equals(userRequest.getEmail()) &&
-                repo.existsByEmail(userRequest.getEmail())) {
-            throw new RuntimeException("Email already exists: " + userRequest.getEmail());
+        if (repo.existsByEmail(userReq.getEmail())) {
+            throw new RuntimeException("Email already used.");
         }
 
-        userMapper.updateEntityFromDTO(userRequest, existingUser);
-        User updatedUser = repo.save(existingUser);
+        userMapper.updateEntity(userReq, userFromDB);
+        User updatedUser = repo.save(userFromDB);
         return userMapper.toDTO(updatedUser);
     }
 
@@ -63,5 +62,6 @@ public class UserService {
         User user = repo.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
         repo.delete(user);
+
     }
 }

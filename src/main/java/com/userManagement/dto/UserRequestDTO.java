@@ -1,4 +1,4 @@
-package com.userManagementSystem.dto;
+package com.userManagement.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -6,16 +6,16 @@ import jakarta.validation.constraints.Size;
 
 public class UserRequestDTO {
 
-    @NotBlank(message = "Le nom est obligatoire")
-    @Size(min = 3, max = 100, message = "Le nom doit contenir entre 3 et 100 caractères")
+    @NotBlank(message = "name must not be empty")
+    @Size(min = 3, max = 20, message = "invalid name .")
     private String name;
 
-    @NotBlank(message = "L'email est obligatoire")
-    @Email(message = "Format d'email invalide")
+    @NotBlank(message = "email must not be empty")
+    @Email(message = "invalid email format.")
     private String email;
 
-    @NotBlank(message = "Le mot de passe est obligatoire")
-    @Size(min = 6, message = "Le mot de passe doit contenir au moins 6 caractères")
+    @NotBlank(message = "password must not be empty")
+    @Size(min = 6, max = 30 ,  message = "password not valid.")
     private String password;
 
     public String getName() { return name; }

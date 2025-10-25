@@ -1,4 +1,4 @@
-package com.userManagementSystem.config;
+package com.userManagement.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -16,8 +16,8 @@ import java.util.Properties;
 
 @Configuration
 @EnableTransactionManagement
-@EnableJpaRepositories(basePackages = "com.userManagementSystem.repository")
-@ComponentScan(basePackages = {"com.userManagementSystem"})
+@EnableJpaRepositories(basePackages = "com.userManagement.repository")
+@ComponentScan(basePackages = {"com.userManagement"})
 public class PersistenceConfig {
 
     @Bean
@@ -34,19 +34,18 @@ public class PersistenceConfig {
     public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
         LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
         em.setPersistenceUnitName("default");
-        em.setPackagesToScan("com.userManagementSystem.entity");
+        em.setPackagesToScan("com.userManagement.model");
         em.setDataSource(dataSource());
 
         HibernateJpaVendorAdapter adapter = new HibernateJpaVendorAdapter();
         adapter.setDatabase(org.springframework.orm.jpa.vendor.Database.POSTGRESQL);
-        adapter.setGenerateDdl(true);
-        adapter.setShowSql(true);
-        em.setJpaVendorAdapter(adapter);
+        adapter.setGenerateDdl(true); // data definition language tells jpa provide => hibernete that can she can create/update database based on the entities
+        adapter.setShowSql(true);// prints all sql in the console
+        em.setJpaVendorAdapter(adapter); // tell entityManager (JPA)  to use this adapter
 
-        // ✅ Add Hibernate properties
         Properties props = new Properties();
         props.setProperty("hibernate.hbm2ddl.auto", "update");
-        props.setProperty("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect"); // 👈 REQUIRED
+        props.setProperty("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect"); // ! tells hebernete what sql should use (for POSTGRESQL).
         props.setProperty("hibernate.show_sql", "true");
         props.setProperty("hibernate.format_sql", "true");
         em.setJpaProperties(props);

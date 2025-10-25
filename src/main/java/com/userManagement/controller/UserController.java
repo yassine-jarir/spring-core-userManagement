@@ -1,8 +1,9 @@
-package com.userManagementSystem.controller;
+package com.userManagement.controller;
 
-import com.userManagementSystem.dto.UserRequestDTO;
-import com.userManagementSystem.dto.UserResponseDTO;
-import com.userManagementSystem.services.UserService;
+import com.userManagement.dto.ApiResponse;
+import com.userManagement.dto.UserRequestDTO;
+import com.userManagement.dto.UserResponseDTO;
+import com.userManagement.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -43,8 +44,8 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse> deleteUser(@PathVariable Long id) {
         service.delete(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(new ApiResponse("User deleted successfully"));
     }
 }

@@ -1,4 +1,4 @@
-package com.userManagementSystem.controller;
+package com.userManagement.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
